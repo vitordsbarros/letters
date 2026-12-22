@@ -16,7 +16,7 @@
         remetente: "Seu namorado",
         titulo: "Nosso primeiro mês",
         subtitulo: "Onde tudo começou",
-        imagem: "assets/images/primeiroMesfoto.jpg",
+        imagem: "assets/images/primeiroMesFoto.jpg",
         imagemLegenda: "Contando os dias para o nosso abraço.",
         local: "Para guardar no coração",
         audioUrl: "assets/audios/primeiroMesMusica.mp3",
