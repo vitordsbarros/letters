@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cartas Para Você — Todo Dia 12</title>
+
+  <!-- Fontes do Google com preconnect para carregamento ágil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;600&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Fundo estrelado estático + halo central + 14 estrelas com twinkle de opacidade -->
+  <div class="night-sky" aria-hidden="true">
+    <span class="twinkle lg"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle lg"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle lg"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle lg"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle"></span>
+    <span class="twinkle lg"></span>
+    <span class="twinkle"></span>
+  </div>
+  <div class="ambient-halo" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Cabeçalho Compacto & Seletor de Meses -->
+    <header class="site-header">
+      <p class="eyebrow">Todo dia 12</p>
+      <h1 class="site-title">Cartas Para Você</h1>
+
+      <div class="status-row">
+        <span id="chip-unlocked" class="status-chip">1 de 3 disponíveis</span>
+        <span id="chip-countdown" class="status-chip">Próxima em -- dias</span>
+      </div>
+
+      <nav id="month-bar" class="month-bar" aria-label="Selecionar carta do mês"></nav>
+    </header>
+
+    <!-- Palco do Envelope -->
+    <main class="stage">
+      <div id="envelope" class="envelope is-closed" role="button" tabindex="0" aria-label="Abrir envelope da carta">
+
+        <!-- z-index: 0 -> Aba ABERTA (SVG apontando para CIMA, atrás da carta) -->
+        <div id="flap-open" class="flap-open" aria-hidden="tzrue">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="liningGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#223761" />
+                <stop offset="100%" stop-color="#14223d" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,100 100,100 50,0" fill="url(#liningGrad)" />
+            <polygon points="10,96 90,96 50,16" fill="none" stroke="#d4b170" stroke-opacity="0.16" stroke-width="0.6" />
+            <polyline points="0,100 50,0 100,100" fill="none" stroke="#d4b170" stroke-opacity="0.45" stroke-width="0.9" />
+            <line x1="0" y1="100" x2="100" y2="100" stroke="#2c4470" stroke-width="0.8" />
+          </svg>
+        </div>
+
+        <!-- z-index: 1 -> Costas internas do envelope -->
+        <div class="env-back" aria-hidden="true"></div>
+
+        <!-- z-index: 2 -> Miniatura da carta creme deslizando para fora -->
+        <div id="env-letter" class="env-letter" aria-hidden="true">
+          <span class="mini-ornament">✦ ☾ ✦</span>
+          <p id="mini-title" class="mini-title">Nosso primeiro mês</p>
+          <div class="mini-polaroid">
+            <div class="mini-polaroid-inner"></div>
+          </div>
+          <div class="mini-line" style="width: 68%;"></div>
+          <div class="mini-line" style="width: 82%;"></div>
+          <div class="mini-line" style="width: 58%;"></div>
+        </div>
+
+        <!-- z-index: 3 -> Bolso frontal SVG + carimbos na borda inferior -->
+        <div class="env-pocket" aria-hidden="true">
+          <svg viewBox="0 0 300 198" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sideFoldL" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#13213c" />
+                <stop offset="100%" stop-color="#1a2c4f" />
+              </linearGradient>
+              <linearGradient id="sideFoldR" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#13213c" />
+                <stop offset="100%" stop-color="#1a2c4f" />
+              </linearGradient>
+              <linearGradient id="bottomFold" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1b2e54" />
+                <stop offset="100%" stop-color="#14223d" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 150,104 0,198" fill="url(#sideFoldL)" />
+            <polygon points="300,0 150,104 300,198" fill="url(#sideFoldR)" />
+            <polygon points="0,198 150,92 300,198" fill="url(#bottomFold)" />
+            <polyline points="0,198 150,92 300,198" fill="none" stroke="#d4b170" stroke-opacity="0.34" stroke-width="1" />
+          </svg>
+          <div class="pocket-stamps">
+            <span id="pocket-edition">Nº 01</span>
+            <span class="pocket-recipient">Para minha Ally</span>
+            <span id="pocket-postmark">12/12 ✦</span>
+          </div>
+        </div>
+
+        <!-- z-index: 4 -> Aba FECHADA (SVG apontando para BAIXO) -->
+        <div id="flap-closed" class="flap-closed" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e3157" />
+                <stop offset="100%" stop-color="#172746" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 100,0 50,100" fill="url(#flapGrad)" />
+            <polyline points="0,0 50,100 100,0" fill="none" stroke="#d4b170" stroke-opacity="0.58" stroke-width="1.05" />
+          </svg>
+        </div>
+
+        <!-- z-index: 5 -> Selo de cera dourado (ou prateado com cadeado se bloqueado) -->
+        <button id="wax-seal" type="button" class="wax-seal" aria-label="Tocar no selo para abrir a carta">
+          <svg id="seal-icon-heart" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20.5s-7-4.4-9.2-8.6C1.2 8.7 3 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5 21 5 22.8 8.7 21.2 11.9 19 16.1 12 20.5 12 20.5z" fill="#5e4312" />
+          </svg>
+          <svg id="seal-icon-lock" viewBox="0 0 24 24" fill="none" stroke="#222a3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stage-meta">
+        <p id="stage-caption" class="stage-caption">Mês 01 • 12 de dezembro de 2026</p>
+        <p id="stage-hint" class="stage-hint">Toque no selo para abrir a carta</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">Com todo meu amor • Todo dia 12</footer>
+  </div>
+
+  <!-- Modal de leitura da carta -->
+  <div id="reader-overlay" class="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="reader-dialog">
+      <article class="stationery">
+        <div class="stationery-frame" aria-hidden="true"></div>
+
+        <div class="reader-topbar">
+          <span id="reader-edition" class="reader-edition">CARTA 01 • 12 DE DEZEMBRO DE 2026</span>
+          <button id="btn-close-top" type="button" class="btn-close" aria-label="Fechar carta">
+            <span aria-hidden="true">&times;</span>
+            <span>Fechar</span>
+          </button>
+        </div>
+
+        <div id="reader-scroll" class="reader-scroll">
+          <!-- 1. Cabeçalho da carta -->
+          <header class="letter-head">
+            <div class="head-ornament" aria-hidden="true"><span></span>✦ ☾ ✦<span></span></div>
+            <h2 id="letter-title" class="letter-title"></h2>
+            <p id="letter-subtitle" class="letter-subtitle"></p>
+            <p id="letter-greeting" class="letter-greeting"></p>
+          </header>
+
+          <!-- 2. Moldura Polaroid -->
+          <div class="polaroid-wrap">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <figure class="polaroid">
+              <div class="tick tl" aria-hidden="true"></div>
+              <div class="tick tr" aria-hidden="true"></div>
+              <div class="tick bl" aria-hidden="true"></div>
+              <div class="tick br" aria-hidden="true"></div>
+              <div id="letter-photo" class="polaroid-media"></div>
+              <figcaption id="letter-photo-caption" class="polaroid-caption"></figcaption>
+              <p id="letter-photo-location" class="polaroid-location"></p>
+            </figure>
+          </div>
+
+          <!-- 3. Trilha sonora (antes do texto para apertar play antes de ler) -->
+          <section class="audio-section" aria-label="Trilha sonora desta carta">
+            <p class="audio-prompt">♪ Aperte play antes de ler</p>
+            <div class="audio-card">
+              <div class="audio-row">
+                <div id="vinyl" class="vinyl" aria-hidden="true">
+                  <div class="vinyl-label"><div class="vinyl-hole"></div></div>
+                </div>
+
+                <div class="audio-meta">
+                  <div class="audio-top-meta">
+                    <span id="eq" class="eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </span>
+                    <span id="preview-badge" class="preview-badge">Melodia de prévia</span>
+                  </div>
+                  <p id="audio-title" class="audio-title"></p>
+                  <p id="audio-artist" class="audio-artist"></p>
+                </div>
+
+                <button id="btn-play" type="button" class="btn-play" aria-label="Tocar música">
+                  <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                  <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="audio-progress">
+                <input id="seek-bar" class="range-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Progresso da música" />
+                <div class="time-row">
+                  <span id="time-now">00:00</span>
+                  <span id="time-total">00:00</span>
+                </div>
+              </div>
+
+              <div class="audio-footer">
+                <button id="btn-repeat" type="button" class="btn-tool is-active" aria-label="Repetir música">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                  <span>Repetir</span>
+                </button>
+
+                <div class="vol-group">
+                  <button id="btn-mute" type="button" class="btn-tool" aria-label="Silenciar ou ativar som">
+                    <svg id="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                  </button>
+                  <input id="vol-slider" class="range-slider vol-slider" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="Volume" />
+                </div>
+              </div>
+
+              <audio id="html-audio" preload="metadata"></audio>
+            </div>
+          </section>
+
+          <!-- 4. Corpo da mensagem -->
+          <div id="letter-body" class="letter-body"></div>
+
+          <!-- 5. Assinatura e P.S. opcional -->
+          <div class="signature-block">
+            <p id="letter-closing" class="closing-phrase"></p>
+            <p id="letter-signature" class="signature-name"></p>
+          </div>
+
+          <aside id="ps-box" class="ps-box hidden">
+            <strong>P.S.</strong> <span id="ps-text"></span>
+          </aside>
+
+          <!-- 6. Rodapé de navegação -->
+          <footer class="letter-nav">
+            <button id="btn-prev" type="button" class="btn-nav">← Anterior</button>
+            <button id="btn-guard" type="button" class="btn-guard">Guardar no envelope</button>
+            <button id="btn-next" type="button" class="btn-nav">Próxima →</button>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
